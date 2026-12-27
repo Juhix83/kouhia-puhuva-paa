@@ -19,7 +19,7 @@ Kouhia is a grumpy robot head that speaks Finnish. It runs on a Raspberry Pi 4 i
 - Remembers things and gives reminders on time
 - Recognises familiar speakers by voice
 - Display eyes follow movement and show the time and weather; the teeth glow in time with the speech
-- Recognises a person, a cat and a dog with the camera
+- Recognises a person, a cat and a dog if a camera is connected (optional)
 - Home Assistant integration (optional), e.g. car charging status and heating
 
 ## Parts
@@ -29,12 +29,13 @@ Kouhia is a grumpy robot head that speaks Finnish. It runs on a Raspberry Pi 4 i
 | Raspberry Pi 4 | Raspberry Pi OS 64-bit |
 | 2 × GC9A01 1.28" round display (240×240, SPI) | eyes |
 | WS2812B LED strip, 8 LEDs | teeth |
-| PS Eye camera | microphone and camera; a USB microphone also works |
+| USB microphone | or the microphone in a PS Eye camera |
 | PAM8403 amplifier and 8 Ω 3 W speaker | from the Pi's 3.5 mm jack |
-| HC-SR501 motion sensor | optional |
+| HC-SR501 motion sensor | detects movement |
+| PS Eye camera | optional |
 | 3D-printed head | see below |
 
-The PS Eye is used only because one happened to be lying around. The head was not designed for it, so there is no need to buy one for this.
+The camera is not required. The original plan had only a motion sensor, and the PS Eye is used only because one happened to be lying around. The head was not designed for it, so there is no need to buy one for this. Without a camera the eyes do not follow the direction of movement, and Kouhia does not recognise people, cats or dogs.
 
 ### Suggestion: USB sound card and a microphone in the antenna
 

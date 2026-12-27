@@ -17,7 +17,7 @@ Kouhia on suomea puhuva, jurnuttava robottipää. Sen sisällä on Raspberry Pi 
 - Muistaa asioita ja muistuttaa ajallaan
 - Tunnistaa tutut puhujat äänestä
 - Näyttösilmät seuraavat liikettä ja näyttävät kellon ja sään; hampaat hehkuvat puheen tahdissa
-- Tunnistaa kamerasta ihmisen, kissan ja koiran
+- Tunnistaa ihmisen, kissan ja koiran, jos kamera on kytketty (valinnainen)
 - Home Assistant -integraatio (valinnainen): esim. auton lataustiedot ja lämmitys
 
 ## Osat
@@ -27,12 +27,13 @@ Kouhia on suomea puhuva, jurnuttava robottipää. Sen sisällä on Raspberry Pi 
 | Raspberry Pi 4 | Raspberry Pi OS 64-bit |
 | 2 × GC9A01 1,28" pyöreä näyttö (240×240, SPI) | silmät |
 | WS2812B-LED-nauha, 8 LEDiä | hampaat |
-| PS Eye -kamera | mikrofoni ja kamera; myös USB-mikki käy |
+| USB-mikrofoni | tai PS Eye -kameran oma mikrofoni |
 | PAM8403-vahvistin ja 8 Ω 3 W kaiutin | Pin 3,5 mm:n liitännästä |
-| HC-SR501-liiketunnistin | valinnainen |
+| HC-SR501-liiketunnistin | huomaa liikkeen |
+| PS Eye -kamera | valinnainen |
 | 3D-tulostettu pää | katso alla |
 
-PS Eye on käytössä vain siksi, että sellainen sattui olemaan valmiina. Päätä ei ole suunniteltu sille, joten sitä ei kannata hankkia tätä varten.
+Kamera ei ole pakollinen. Alkuperäisessä suunnitelmassa oli vain liiketunnistin, ja PS Eye on käytössä vain siksi, että sellainen sattui olemaan valmiina. Päätä ei ole suunniteltu sille, joten sitä ei kannata hankkia tätä varten. Ilman kameraa silmät eivät seuraa liikkeen suuntaa, eikä Kouhia tunnista ihmistä, kissaa tai koiraa.
 
 ### Suositus: USB-äänikortti ja mikrofoni antenniin
 
