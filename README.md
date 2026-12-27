@@ -32,6 +32,8 @@ Kouhia on suomea puhuva, jurnuttava robottipää. Sen sisällä on Raspberry Pi 
 | HC-SR501-liiketunnistin | valinnainen |
 | 3D-tulostettu pää | katso alla |
 
+PS Eye on käytössä vain siksi, että sellainen sattui olemaan valmiina. Päätä ei ole suunniteltu sille, joten sitä ei kannata hankkia tätä varten.
+
 ### Suositus: USB-äänikortti ja mikrofoni antenniin
 
 Paras ratkaisu olisi USB-äänikortti ja siihen kytketty pieni mikrofoni pään antennissa. Antennissa mikrofoni on kauempana kaiuttimesta eikä jää pään sisään, joten sen pitäisi kuulla puhe paremmin. Tätä ei ole vielä kokeiltu tässä päässä.

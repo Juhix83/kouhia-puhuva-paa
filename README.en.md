@@ -34,6 +34,8 @@ Kouhia is a grumpy robot head that speaks Finnish. It runs on a Raspberry Pi 4 i
 | HC-SR501 motion sensor | optional |
 | 3D-printed head | see below |
 
+The PS Eye is used only because one happened to be lying around. The head was not designed for it, so there is no need to buy one for this.
+
 ### Suggestion: USB sound card and a microphone in the antenna
 
 The best setup would probably be a USB sound card with a small microphone in the head's antenna. There it is further from the speaker and not enclosed in the head, so it should hear speech better. This has not been tried in this head yet.
