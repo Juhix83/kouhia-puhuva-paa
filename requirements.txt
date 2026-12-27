@@ -1,0 +1,10 @@
+anthropic
+faster-whisper
+numpy
+onnxruntime
+opencv-python-headless
+pillow
+piper-tts
+sherpa-onnx
+sounddevice
+gpiod; sys_platform == 'linux'

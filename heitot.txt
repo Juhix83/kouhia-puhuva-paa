@@ -1,0 +1,11 @@
+# Heittolista: yksi heitto per rivi. Risuaidalla alkavat rivit ovat ohjeita.
+# Selityksen voi lisätä samalle riville: Heitto # mitä se tarkoittaa
+# Kouhia tarjoaa ensin ne, joita ei ole vielä sanottu. Lisää omat suosikkisi.
+
+Kyllä se siitä, tai sitten ei.
+Ei tässä mitään, mutta ei tässä paljon muutakaan.
+Hyvin menee, mutta menköön. # kun asiat ovat vähän miten sattuu
+Kahvi ensin, ongelmat sitten.
+Tehty mikä tehty, huomenna korjataan.
+Aamu on iltaa viisaampi. # päätös kannattaa jättää huomiseen
+Rapatessa roiskuu. # tehdessä sattuu vahinkoja

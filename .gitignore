@@ -1,0 +1,24 @@
+# salaisuudet
+avain.env
+kortti.env
+*.env
+# talon omat tiedot, pysyvät vain laitteessa
+aanet.json*
+muistikirja*.txt*
+muistikirja_tila.json
+muistutukset.json
+sijainti.txt
+sanasto.txt
+hyvat_vitsit.txt
+heitot_tila.json
+aamu_tila.json
+aanenvoimakkuus.txt
+herate_naytteet/
+herate_aineisto.npz
+*.log
+*.wav
+# mallit ja ympäristö
+mallit/
+voices/
+.venv/
+__pycache__/

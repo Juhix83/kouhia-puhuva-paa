@@ -1,0 +1,16 @@
+[Unit]
+Description=Kouhia - puhuva robotin pää (kuuntelee, vastaa, muistuttaa)
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+User=kouhia
+WorkingDirectory=/home/kouhia/kouhia
+Environment=PYTHONUNBUFFERED=1 HF_HUB_DISABLE_PROGRESS_BARS=1
+ExecStartPre=-/usr/bin/amixer -q -c Headphones cset numid=1 0
+ExecStart=/home/kouhia/kouhia/.venv/bin/python -u kuuntele.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

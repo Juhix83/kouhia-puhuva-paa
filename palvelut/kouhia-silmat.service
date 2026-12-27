@@ -1,0 +1,16 @@
+[Unit]
+Description=Kouhian silmät (GC9A01-näytöt: silmät, sää, kello, auto)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kouhia
+WorkingDirectory=/home/kouhia/kouhia
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/kouhia/kouhia/.venv/bin/python -u silmapalvelu.py
+Restart=always
+RestartSec=10
+Nice=5
+
+[Install]
+WantedBy=multi-user.target
