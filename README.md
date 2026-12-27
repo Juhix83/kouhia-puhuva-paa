@@ -1,5 +1,7 @@
 # Kouhia puhuva pää
 
+[In English](README.en.md)
+
 ![Kouhia](kuvat/kouhia.jpg)
 
 Kouhia on suomea puhuva, jurnuttava robottipää. Sen sisällä on Raspberry Pi 4. Sano "Kouhia" ja kysy jotain, niin se vastaa ääneen.
