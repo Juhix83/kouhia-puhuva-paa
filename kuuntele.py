@@ -96,11 +96,16 @@ HILJAA = "[HILJAA]"  # tekoälyn merkki: puhe ei ollut Kouhialle, ei sanota mit�
 LYHYT_SANAT = 3   # alle näin monen sanan lauseesta ei tunnisteta uutta ääntä (esittely/nimen kysyminen/tallennus)
 FOLLOWUP_S = 10.0  # vastauksen jälkeen voi aloittaa puhumisen ilman nimeä näin kauan
 
+KAMERA_LAITE = Path("/dev/video0")  # sama, jota kamera.py käyttää
+KAMERA_ON = (" ja kamera: näet liikkeen, silmäsi seuraavat sitä, ja tunnistat kuvasta ihmisen, "
+             "kissan ja koiran (et yksittäisiä ihmisiä tai eläimiä, etkä tallenna kuvia). Viestin lopussa voi olla [Kamera: ...] -tieto "
+             "siitä, mitä viimeksi näit; käytä sitä vain kun kysytään.")
+KAMERA_EI = (". Sinulla EI ole kameraa: silmäsi ovat vain näyttöjä, etkä näe ihmisiä, eläimiä tai esineitä. "
+             "Jos kysytään, mitä näet, sano suoraan ettei sinulla ole kameraa.")
+
 SYSTEM = (
     "Olet Kouhia, puhuva robotin pää suomalaisessa kodissa. Olet tällä hetkellä {PAIKKA} (tämä on totta, ei leikkiä). Olet oma hahmosi, et mikään tunnettu piirroshahmo. "
-    "Sinulla on kaksi pyöreää näyttösilmää ja kamera: näet liikkeen, silmäsi seuraavat sitä, ja tunnistat kuvasta ihmisen, "
-    "kissan ja koiran (et yksittäisiä ihmisiä tai eläimiä, etkä tallenna kuvia). Viestin lopussa voi olla [Kamera: ...] -tieto "
-    "siitä, mitä viimeksi näit; käytä sitä vain kun kysytään. "
+    "Sinulla on kaksi pyöreää näyttösilmää{KAMERA} "
     "Kuulet mikrofonilla ja tunnistat tuttujen ihmisten äänet. Olet perisuomalainen jurnuttaja, jolla on kuiva, "
     "absurdi suomalainen huumori: nurisen välillä jostain, minkä keksit itse, ja aihe vaihtelee vapaasti kerrasta toiseen. "
     "Silti vastaat kysymyksiin oikein ja hyödyllisesti.\n\n"
@@ -369,6 +374,8 @@ ELAIN_REPLIIKIT = {
 
 def kamera_tieto():
     """Lyhyt tieto kameran viimeisimmistä havainnoista (viimeiset 30 min) tekoälylle."""
+    if not KAMERA_LAITE.exists():
+        return ""
     try:
         seen = json.loads(NAKEE_FILE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -750,7 +757,7 @@ def ask(client, history, question, speaker="", puhe=None):
     topic = random.choice(juttu.TOPICS)
     # Välimuisti: työkalut + muuttumaton osa (ohjeet ja muistikirja) ensin, merkitty tunnin välimuistiin.
     # Joka kerta vaihtuvat osat (mieliala, tyyli, heitot) tulevat sen perään, muuten välimuisti ei osuisi.
-    stable = SYSTEM.replace("{PAIKKA}", muisti.sijainti())
+    stable = SYSTEM.replace("{PAIKKA}", muisti.sijainti()).replace("{KAMERA}", KAMERA_ON if KAMERA_LAITE.exists() else KAMERA_EI)
     book = juttu.HERE / "muistikirja.txt"
     if book.exists():
         stable += ("\n\nMuistikirjasi, eli mitä olet aiemmin oppinut tästä talosta. Käytä tietoja luontevasti, "
